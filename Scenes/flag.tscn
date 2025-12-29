@@ -1,0 +1,21 @@
+[gd_scene load_steps=5 format=3 uid="uid://bdaf2usjki147"]
+
+[ext_resource type="Script" uid="uid://x3h0w5pd054a" path="res://Scripts/end_flag.gd" id="1_vie08"]
+[ext_resource type="ArrayMesh" uid="uid://beo1xwd58s1tu" path="res://Models/Platformer/flag.obj" id="2_cnecg"]
+[ext_resource type="PackedScene" uid="uid://b1ubvbapaki0r" path="res://Scenes/player.tscn" id="2_gusjr"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_gusjr"]
+size = Vector3(0.433, 0.895, 0.12)
+
+[node name="Flag" type="Area3D"]
+script = ExtResource("1_vie08")
+scene_to_load = ExtResource("2_gusjr")
+
+[node name="Flag" type="MeshInstance3D" parent="."]
+mesh = ExtResource("2_cnecg")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15554468, 0.45000002, 0)
+shape = SubResource("BoxShape3D_gusjr")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -1,0 +1,82 @@
+[gd_scene load_steps=4 format=3 uid="uid://flt1ypm58b26"]
+
+[ext_resource type="Script" uid="uid://d0r7dq2bt57yw" path="res://menu.gd" id="1_xhh6f"]
+[ext_resource type="Texture2D" uid="uid://bf1kdmbfsfc1a" path="res://Sprites/menu_background.png" id="2_cayip"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_158mb"]
+font_size = 38
+shadow_size = 5
+shadow_color = Color(0, 0, 0, 0.21176471)
+shadow_offset = Vector2(3, 3)
+
+[node name="Menu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_xhh6f")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_cayip")
+
+[node name="Label" type="Label" parent="TextureRect"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -324.0
+offset_top = -234.0
+offset_right = 324.0
+offset_bottom = 56.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Coin Nabbin"
+label_settings = SubResource("LabelSettings_158mb")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Playbutton" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -110.0
+offset_top = -26.0
+offset_right = 110.0
+offset_bottom = 26.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 24
+text = "Play"
+
+[node name="quitbutton" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -110.0
+offset_top = 40.0
+offset_right = 110.0
+offset_bottom = 92.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 24
+text = "Quit
+"
+
+[connection signal="pressed" from="Playbutton" to="." method="_on_playbutton_pressed"]
+[connection signal="pressed" from="quitbutton" to="." method="_on_quitbutton_pressed"]

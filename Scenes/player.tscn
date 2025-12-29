@@ -1,0 +1,72 @@
+[gd_scene load_steps=9 format=3 uid="uid://b1ubvbapaki0r"]
+
+[ext_resource type="Script" uid="uid://cjspx8eyaxhvv" path="res://Scripts/player_controller.gd" id="1_6t5aa"]
+[ext_resource type="ArrayMesh" uid="uid://dk67qrihw7mso" path="res://Models/Characters/character-female-f.obj" id="1_v0iea"]
+[ext_resource type="Script" uid="uid://cfyxwlimtbkb5" path="res://Scripts/player_visual.gd" id="2_cvnsp"]
+[ext_resource type="Script" uid="uid://nm2bmxy5c8uu" path="res://Scenes/Player_UI.gd" id="4_fkybt"]
+[ext_resource type="Texture2D" uid="uid://dlnkum4xskvqk" path="res://Sprites/hud_heartFull.png" id="4_vgqql"]
+[ext_resource type="Script" uid="uid://b551qslbtqcjt" path="res://Scenes/camera_shake.gd" id="4_x3wgy"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_evi0p"]
+radius = 0.35
+height = 0.7
+
+[sub_resource type="LabelSettings" id="LabelSettings_fkybt"]
+font_size = 32
+shadow_size = 8
+shadow_offset = Vector2(3, 3)
+
+[node name="Player" type="CharacterBody3D"]
+script = ExtResource("1_6t5aa")
+
+[node name="Model_f" type="MeshInstance3D" parent="."]
+mesh = ExtResource("1_v0iea")
+skeleton = NodePath("../..")
+script = ExtResource("2_cvnsp")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.34, 0)
+shape = SubResource("CapsuleShape3D_evi0p")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(-1, 5.20219e-08, -7.026e-08, 7.6194e-09, 0.852485, 0.522751, 8.70901e-08, 0.522751, -0.852485, 0, 2.58669, -2.43974)
+script = ExtResource("4_x3wgy")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+script = ExtResource("4_fkybt")
+
+[node name="HealthContainer" type="HBoxContainer" parent="CanvasLayer"]
+offset_left = 19.0
+offset_top = 22.0
+offset_right = 300.0
+offset_bottom = 67.0
+
+[node name="Heart" type="TextureRect" parent="CanvasLayer/HealthContainer"]
+layout_mode = 2
+texture = ExtResource("4_vgqql")
+
+[node name="Heart2" type="TextureRect" parent="CanvasLayer/HealthContainer"]
+layout_mode = 2
+texture = ExtResource("4_vgqql")
+
+[node name="Heart3" type="TextureRect" parent="CanvasLayer/HealthContainer"]
+layout_mode = 2
+texture = ExtResource("4_vgqql")
+
+[node name="Heart4" type="TextureRect" parent="CanvasLayer/HealthContainer"]
+layout_mode = 2
+texture = ExtResource("4_vgqql")
+
+[node name="Heart5" type="TextureRect" parent="CanvasLayer/HealthContainer"]
+layout_mode = 2
+texture = ExtResource("4_vgqql")
+
+[node name="ScoreText" type="Label" parent="CanvasLayer"]
+offset_left = 26.0
+offset_top = 84.0
+offset_right = 105.0
+offset_bottom = 107.0
+text = "Score: 500"
+label_settings = SubResource("LabelSettings_fkybt")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]

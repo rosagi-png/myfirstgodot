@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://bd0h2cvhwyxu7"]
+
+[ext_resource type="Script" uid="uid://bbjscocvedl6d" path="res://Scripts/enemy.gd" id="1_1f0kj"]
+[ext_resource type="ArrayMesh" uid="uid://3kgqowo4tt4e" path="res://Models/Platformer/saw.obj" id="2_afpow"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wrinw"]
+size = Vector3(0.8, 0.8, 0.2)
+
+[node name="Enemy" type="Area3D"]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0, 0, 0)
+script = ExtResource("1_1f0kj")
+
+[node name="Model" type="MeshInstance3D" parent="."]
+mesh = ExtResource("2_afpow")
+skeleton = NodePath("../..")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.98023e-08, -5.96046e-08, -2.98023e-08)
+shape = SubResource("BoxShape3D_wrinw")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
