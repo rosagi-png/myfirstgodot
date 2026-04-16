@@ -23,7 +23,7 @@ var take_damage_sfx : AudioStream = preload("res://Audio/take_damage.wav")
 func _ready(): 
 	print ("ready")
 	
-	player.position = marker.position
+#	player.position = marker.position
 	
 
 func _physics_process(delta):
